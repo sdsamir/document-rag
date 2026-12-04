@@ -1,0 +1,12 @@
+torch
+transformers
+sentence-transformers
+pypdf
+gradio
+spaces
+accelerate
+numpy
+pymupdf
+langchain
+langchain_text_splitters
+faiss-cpu

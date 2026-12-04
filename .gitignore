@@ -1,0 +1,63 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+.venv-directml/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Model downloads and caches
+.cache/
+cache/
+models/
+huggingface_cache/
+sentence_transformers_cache/
+
+# FAISS indexes and generated vector data
+*.faiss
+*.index
+vector_store/
+chroma_db/
+faiss_index/
+
+# Uploaded documents and temporary files
+uploads/
+temp/
+tmp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
