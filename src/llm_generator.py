@@ -69,7 +69,8 @@ def generate_answer(context, question):
     - Keep separate rules separate.
     - Include important conditions and exceptions.
     - Do not invent missing information.
-    - Mention source page numbers for each point.
+    - Do not invent source page numbers.
+    - The application will display retrieved source documents and page ranges separately.
     - If information is unavailable, explicitly say so.
 
     STEP 4 - VERIFY
@@ -131,4 +132,12 @@ def generate_answer(context, question):
         skip_special_tokens=True
     )
 
-    return answer.strip()
+    answer = answer.strip()
+
+    if not answer:
+        return (
+            "I could not generate a reliable answer from "
+            "the provided document context."
+        )
+
+    return answer

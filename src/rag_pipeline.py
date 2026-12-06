@@ -1,8 +1,10 @@
 
 from config import (
     RETRIEVAL_TOP_K,
+    RETRIEVAL_MIN_SCORE,
     MAX_QUESTION_LENGTH,
 )
+
 from pathlib import Path
 from document_ingestion import extract_pdf_text
 from document_converter import convert_to_documents
@@ -92,9 +94,13 @@ def ask_question( pipeline, question: str, top_k: int = RETRIEVAL_TOP_K ):
         top_k=top_k
     )
 
-    if not results:
+    # 3. Retrieval relevance guardrail
+    if not results or results[0]["score"] < RETRIEVAL_MIN_SCORE:
         return {
-            "answer": "I could not find relevant information in the provided documents.",
+            "answer": (
+                "I could not find sufficiently relevant information "
+                "in the provided documents to answer this question."
+            ),
             "sources": [],
             "retrieved_chunks": []
         }

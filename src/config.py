@@ -27,6 +27,8 @@ CHUNK_OVERLAP = 60
 
 RETRIEVAL_TOP_K = 3
 
+RETRIEVAL_MIN_SCORE = 0.35
+
 
 # --------------------------------------------------
 # LLM Generation Configuration
@@ -59,3 +61,5 @@ SUPPORTED_FILE_TYPES = [".pdf", ".txt"]
 # --------------------------------------------------
 
 LOG_LEVEL = "INFO"
+
+
