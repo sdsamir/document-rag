@@ -9,8 +9,8 @@ from recursive_chunking import create_chunks
 from embedding_generator import generate_embeddings
 
 
-PDF_PATH_1 = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/test/test_data/documents/iso27001.pdf"
-PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/test/test_data/documents/HR Policy Manual 2023.pdf"
+PDF_PATH_1 = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/iso27001.pdf"
+PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/HR Policy Manual 2023.pdf"
 
 # 1. Extract PDF content
 pages = extract_pdf_text(PDF_PATH)

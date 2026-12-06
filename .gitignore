@@ -61,3 +61,5 @@ dist/
 
 # Jupyter
 .ipynb_checkpoints/
+
+tests/test_data/documents/

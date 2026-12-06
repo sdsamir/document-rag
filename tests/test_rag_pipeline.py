@@ -12,8 +12,8 @@ from embedding_generator import generate_embeddings, embedding_model
 from vector_store import create_vector_store, search_vector_store
 from llm_generator import generate_answer
 
-PDF_PATH_1 = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/test/test_data/documents/iso27001.pdf"
-PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/test/test_data/documents/HR Policy Manual 2023.pdf"
+PDF_PATH_1 = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/iso27001.pdf"
+PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/HR Policy Manual 2023.pdf"
 
 # 1. Document ingestion
 pages = extract_pdf_text(PDF_PATH)

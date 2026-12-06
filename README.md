@@ -258,36 +258,36 @@ question.
   ------------------------------------------------------------------------------------
   Module                     Main responsibility     Key function / object
   -------------------------- ----------------------- ---------------------------------
-  `app.py`                   Gradio interface and UI `process_uploaded_documents()`,
+  `src/app.py`                   Gradio interface and UI `process_uploaded_documents()`,
                              event handling          `chat_with_documents()`
 
-  `rag_pipeline.py`          Orchestrates ingestion, `process_documents()`,
+  `src/rag_pipeline.py`          Orchestrates ingestion, `process_documents()`,
                              indexing, retrieval,    `ask_question()`
                              and answer generation   
 
-  `document_ingestion.py`    Extracts and cleans PDF `extract_pdf_text()`,
+  `src/document_ingestion.py`    Extracts and cleans PDF `extract_pdf_text()`,
                              text page by page       `clean_extracted_text()`
 
-  `document_converter.py`    Converts extracted      `convert_to_documents()`
+  `src/document_converter.py`    Converts extracted      `convert_to_documents()`
                              pages into LangChain    
                              documents               
 
-  `recursive_chunking.py`    Splits documents into   `create_chunks()`
+  `src/recursive_chunking.py`    Splits documents into   `create_chunks()`
                              overlapping chunks      
 
-  `embedding_generator.py`   Creates document and    `generate_embeddings()`,
+  `src/embedding_generator.py`   Creates document and    `generate_embeddings()`,
                              query embeddings        `generate_query_embedding()`
 
-  `vector_store.py`          Creates and searches    `create_vector_store()`,
+  `src/vector_store.py`          Creates and searches    `create_vector_store()`,
                              the FAISS index         `search_vector_store()`
 
-  `llm_generator.py`         Builds the prompt and   `generate_answer()`
+  `src/llm_generator.py`         Builds the prompt and   `generate_answer()`
                              generates the answer    
   ------------------------------------------------------------------------------------
 
 ### 4.2 Document ingestion
 
-`document_ingestion.py` uses PyMuPDF to open a PDF and extract text from
+`src/document_ingestion.py` uses PyMuPDF to open a PDF and extract text from
 each page.
 
 The output is a list of dictionaries:
@@ -310,7 +310,7 @@ scanned pages are OCR-processed; OCR is outside the current scope.
 
 ### 4.3 Document conversion and metadata
 
-`document_converter.py` converts each extracted page into a LangChain
+`src/document_converter.py` converts each extracted page into a LangChain
 `Document`.
 
 The document contains: - `page_content` --- extracted page text. -
@@ -322,7 +322,7 @@ later.
 
 ### 4.4 Chunking strategy
 
-`recursive_chunking.py` uses LangChain's
+`src/recursive_chunking.py` uses LangChain's
 `RecursiveCharacterTextSplitter`.
 
 Current configuration:
@@ -343,7 +343,7 @@ maps each chunk to its source page range.
 
 ### 4.5 Embedding generation
 
-`embedding_generator.py` uses: - Model: `BAAI/bge-small-en-v1.5` -
+`src/embedding_generator.py` uses: - Model: `BAAI/bge-small-en-v1.5` -
 Library: Sentence Transformers - Normalized embeddings: enabled
 
 The embedding model converts each chunk into a dense numerical vector.
@@ -352,7 +352,7 @@ question and document chunks can be compared in the same vector space.
 
 ### 4.6 Vector indexing and retrieval
 
-`vector_store.py` uses FAISS `IndexFlatIP`.
+`src/vector_store.py` uses FAISS `IndexFlatIP`.
 
 -   Embeddings are converted to `float32`.
 -   The index uses inner-product similarity.
@@ -366,7 +366,7 @@ similarity score.
 
 ### 4.7 Answer generation
 
-`llm_generator.py` uses: - Model: `Qwen/Qwen2.5-1.5B-Instruct` -
+`src/llm_generator.py` uses: - Model: `Qwen/Qwen2.5-1.5B-Instruct` -
 Runtime: Hugging Face Transformers and PyTorch - Generation mode:
 deterministic decoding with `do_sample=False` - Maximum new tokens: 600
 
@@ -380,7 +380,7 @@ quality.
 
 ### 4.8 UI and session state
 
-`app.py` provides: - Multiple PDF upload. - A document-processing
+`src/app.py` provides: - Multiple PDF upload. - A document-processing
 action. - Processing status and document/chunk counts. - A chat
 interface. - Source filename and page-range display. - A clear-session
 action.
@@ -495,7 +495,7 @@ document-rag/
 └── README.md
 ```
 
-`main.py` may also exist in the repository as an IDE-generated
+`src/main.py` may also exist in the repository as an IDE-generated
 placeholder. The application entry point is `app.py`.
 
 ------------------------------------------------------------------------
@@ -513,7 +513,7 @@ placeholder. The application entry point is `app.py`.
 -   Internet access on first run to download model files from Hugging
     Face, unless the models are already cached.
 
-The current `../pyproject.toml` declares `requires-python = ">=3.14"`. Keep
+The current `pyproject.toml` declares `requires-python = ">=3.14"`. Keep
 the Python version used locally consistent with the project
 configuration and dependency compatibility.
 
@@ -633,23 +633,23 @@ modules.
   ---------------------------------------------------------------------------------
   Configuration           Current value                  Location
   ----------------------- ------------------------------ --------------------------
-  Chunk tokenizer         `Qwen/Qwen2.5-1.5B-Instruct`   `recursive_chunking.py`
+  Chunk tokenizer         `Qwen/Qwen2.5-1.5B-Instruct`   `src/recursive_chunking.py`
 
-  Chunk size              `400` tokens                   `recursive_chunking.py`
+  Chunk size              `400` tokens                   `src/recursive_chunking.py`
 
-  Chunk overlap           `60` tokens                    `recursive_chunking.py`
+  Chunk overlap           `60` tokens                    `src/recursive_chunking.py`
 
-  Embedding model         `BAAI/bge-small-en-v1.5`       `embedding_generator.py`
+  Embedding model         `BAAI/bge-small-en-v1.5`       `src/embedding_generator.py`
 
-  Vector index            `faiss.IndexFlatIP`            `vector_store.py`
+  Vector index            `faiss.IndexFlatIP`            `src/vector_store.py`
 
-  Retrieval top-k         `3`                            `rag_pipeline.py` default
+  Retrieval top-k         `3`                            `src/rag_pipeline.py` default
 
-  Generation model        `Qwen/Qwen2.5-1.5B-Instruct`   `llm_generator.py`
+  Generation model        `Qwen/Qwen2.5-1.5B-Instruct`   `src/llm_generator.py`
 
-  Maximum new tokens      `600`                          `llm_generator.py`
+  Maximum new tokens      `600`                          `src/llm_generator.py`
 
-  Sampling                `False` (`do_sample=False`)    `llm_generator.py`
+  Sampling                `False` (`do_sample=False`)    `src/llm_generator.py`
   ---------------------------------------------------------------------------------
 
 These are current implementation defaults, not runtime configuration

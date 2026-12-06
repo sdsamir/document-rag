@@ -11,7 +11,7 @@ from embedding_generator import generate_embeddings
 from vector_store import create_vector_store
 
 
-PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/test/test_data/documents/iso27001.pdf"
+PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/iso27001.pdf"
 
 # 1. Extract PDF
 pages = extract_pdf_text(PDF_PATH)

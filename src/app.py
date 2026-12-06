@@ -1,6 +1,4 @@
-
 import gradio as gr
-
 from rag_pipeline import process_documents, ask_question
 
 
@@ -219,7 +217,7 @@ demo.launch()
 """
 from rag_pipeline import process_documents, ask_question
 
-pdf_path = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/test/test_data/documents/iso27001.pdf"
+pdf_path = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/iso27001.pdf"
 
 pipeline = process_documents([pdf_path])
 

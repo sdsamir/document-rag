@@ -12,7 +12,7 @@ from embedding_generator import generate_embeddings, embedding_model
 from vector_store import create_vector_store, search_vector_store
 
 
-PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/test/test_data/documents/iso27001.pdf"
+PDF_PATH = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/iso27001.pdf"
 
 pages = extract_pdf_text(PDF_PATH)
 documents = convert_to_documents(pages, PDF_PATH)
