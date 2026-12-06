@@ -1,5 +1,9 @@
 import gradio as gr
 from rag_pipeline import process_documents, ask_question
+from config import MAX_DOCUMENT_FILES
+from logging_config import get_logger
+
+logger = get_logger(__name__)
 
 
 # --------------------------------------------------
@@ -11,8 +15,31 @@ def process_uploaded_documents(pdf_paths):
     if not pdf_paths:
         return "Please upload at least one PDF.", None
 
+    if len(pdf_paths) > MAX_DOCUMENT_FILES:
+        logger.warning(
+            "Document upload rejected | file_count=%d",
+            len(pdf_paths)
+        )
+
+        return (
+            f"You can upload a maximum of "
+            f"{MAX_DOCUMENT_FILES} PDF files at a time.",
+            None
+        )
+
     try:
+        logger.info(
+            "Document processing started | file_count=%d",
+            len(pdf_paths)
+        )
+
         pipeline = process_documents(pdf_paths)
+
+        logger.info(
+            "Document processing completed | documents=%d | chunks=%d",
+            pipeline["document_count"],
+            pipeline["chunk_count"]
+        )
 
         status = (
             f"Processing completed successfully!\n\n"
@@ -23,8 +50,18 @@ def process_uploaded_documents(pdf_paths):
 
         return status, pipeline
 
-    except Exception as e:
+    except ValueError as e:
+        logger.warning("Document validation failed: %s", e)
         return f"Document processing failed: {str(e)}", None
+
+    except Exception:
+        logger.exception("Unexpected document processing failure")
+
+        return (
+            "Document processing failed due to an unexpected error. "
+            "Please try again.",
+            None
+        )
 
 
 # --------------------------------------------------
@@ -51,7 +88,6 @@ def chat_with_documents(message, history, pipeline):
 
     try:
         result = ask_question(pipeline, message)
-
         answer = result["answer"]
 
         # Append source information
@@ -74,21 +110,34 @@ def chat_with_documents(message, history, pipeline):
             "role": "assistant",
             "content": answer
         })
-
         return history, ""
 
-    except Exception as e:
+    except ValueError as e:
 
+        logger.warning("Question validation failed: %s", e)
         history.append({
             "role": "user",
             "content": message
         })
-
         history.append({
             "role": "assistant",
-            "content": f"Error generating answer: {str(e)}"
+            "content": str(e)
         })
+        return history, ""
 
+    except Exception:
+        logger.exception("Unexpected question processing failure")
+        history.append({
+            "role": "user",
+            "content": message
+        })
+        history.append({
+            "role": "assistant",
+            "content": (
+                "An unexpected error occurred while generating "
+                "the answer. Please try again."
+            )
+        })
         return history, ""
 
 
@@ -110,9 +159,9 @@ def clear_session():
 # 4. Gradio UI
 # --------------------------------------------------
 
-with gr.Blocks(title="Document RAG Application") as demo:
+with gr.Blocks(title="Ask Your Doc | Beta | 1.0") as demo:
 
-    gr.Markdown("# Document RAG Application")
+    gr.Markdown("# Ask Your Doc | Beta | 1.0")
 
     gr.Markdown(
         "Upload PDF documents, process them, "
@@ -211,40 +260,5 @@ with gr.Blocks(title="Document RAG Application") as demo:
 # 5. Launch application
 # --------------------------------------------------
 
+logger.info("Document RAG application starting")
 demo.launch()
-
-
-"""
-from rag_pipeline import process_documents, ask_question
-
-pdf_path = "C:/4. Engineering/7, Gen Ai/gen-ai-projects/document-rag/tests/test_data/documents/iso27001.pdf"
-
-pipeline = process_documents([pdf_path])
-
-print("Documents:", pipeline["document_count"])
-print("Chunks:", pipeline["chunk_count"])
-
-result = ask_question(
-    pipeline,
-    "What are the requirements for access control?"
-)
-
-print("\nRETRIEVED CHUNKS:")
-
-for i, item in enumerate(result["retrieved_chunks"], start=1):
-    document = item["document"]
-
-    print(f"\n--- Chunk {i} ---")
-    print("Score:", item["score"])
-    print("Pages:", document.metadata["start_page"],
-          "-", document.metadata["end_page"])
-    print(document.page_content)
-
-print("\nANSWER:")
-print(result["answer"])
-
-print("\nSOURCES:")
-for source in result["sources"]:
-    print(source)
-    
-"""

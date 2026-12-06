@@ -1,6 +1,9 @@
 
+from config import (
+    RETRIEVAL_TOP_K,
+    MAX_QUESTION_LENGTH,
+)
 from pathlib import Path
-
 from document_ingestion import extract_pdf_text
 from document_converter import convert_to_documents
 from recursive_chunking import create_chunks
@@ -60,13 +63,23 @@ def process_documents(pdf_paths: list[str]):
     }
 
 
-def ask_question(pipeline, question: str, top_k: int = 3):
+def ask_question( pipeline, question: str, top_k: int = RETRIEVAL_TOP_K ):
 
     if not pipeline:
         raise ValueError("Documents have not been processed.")
 
-    if not question or not question.strip():
+    if not isinstance(question, str):
+        raise ValueError("Question must be valid text.")
+
+    question = question.strip()
+
+    if not question:
         raise ValueError("Please enter a question.")
+
+    if len(question) > MAX_QUESTION_LENGTH:
+        raise ValueError(
+            f"Question cannot exceed {MAX_QUESTION_LENGTH} characters."
+        )
 
     # 1. Generate question embedding
     query_embedding = generate_query_embedding(question)

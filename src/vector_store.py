@@ -1,4 +1,4 @@
-
+from config import RETRIEVAL_TOP_K
 import faiss
 import numpy as np
 
@@ -15,7 +15,7 @@ def create_vector_store(chunks, embeddings):
     return index
 
 
-def search_vector_store(index, chunks, query_embedding, top_k=3):
+def search_vector_store( index, chunks, query_embedding, top_k=RETRIEVAL_TOP_K):
 
     query_embedding = np.asarray(
         query_embedding, dtype="float32"

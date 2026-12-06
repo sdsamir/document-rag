@@ -1,9 +1,10 @@
-from sentence_transformers import SentenceTransformer
 
-MODEL_NAME = "BAAI/bge-small-en-v1.5"
+from sentence_transformers import SentenceTransformer
+from config import EMBEDDING_MODEL_NAME
+
 
 # Load embedding model once
-embedding_model = SentenceTransformer(MODEL_NAME)
+embedding_model = SentenceTransformer(EMBEDDING_MODEL_NAME)
 
 
 def generate_embeddings(chunks):
@@ -15,6 +16,7 @@ def generate_embeddings(chunks):
         show_progress_bar=True
     )
     return embeddings
+
 
 def generate_query_embedding(query: str):
     embedding = embedding_model.encode(

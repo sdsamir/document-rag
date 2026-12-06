@@ -1,14 +1,15 @@
 
+from config import (
+    CHUNKING_TOKENIZER_NAME,
+    CHUNK_SIZE,
+    CHUNK_OVERLAP,
+)
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from transformers import AutoTokenizer
 
-TOKENIZER_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
-
-CHUNK_SIZE = 400
-CHUNK_OVERLAP = 60
-
 # Load tokenizer once
-tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_NAME)
+tokenizer = AutoTokenizer.from_pretrained(CHUNKING_TOKENIZER_NAME)
 
 
 def create_chunks(documents):
